@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Plexus component descriptor for wagon-s2.
+
+  Registers the S3Wagon class as a Plexus component under the Wagon role
+  with the hint "s2", so Maven routes URLs starting with "s2://" to this
+  implementation.
+-->
+<component-set>
+  <components>
+    <component>
+      <role>org.apache.maven.wagon.Wagon</role>
+      <role-hint>s3</role-hint>
+      <implementation>io.github.wagon.s2.S3Wagon</implementation>
+      <version>1.0</version>
+      <description>Maven Wagon provider for Amazon S3 (scheme: s://)</description>
+      <instantiation-strategy>per-lookup</instantiation-strategy>
+    </component>
+  </components>
+</component-set>
